@@ -1,0 +1,35 @@
+provider:
+  primary: google              # google | openai | anthropic | ollama
+  fallback: ollama             # used if primary call fails or has no API key
+  models:
+    google: gemini-2.5-flash
+    openai: gpt-4o-mini
+    anthropic: claude-haiku-4-5-20251001
+    ollama: ministral-3:3b
+
+ocr:
+  angles: [0, 90]
+  min_confidence: 0.5
+  early_stop_threshold: 0.85
+  early_stop_min_detections: 8
+
+preprocessing:
+  max_dimension: 1024
+  use_clahe: true
+  use_denoise: true
+  clahe_clip_limit: 2.0
+  denoise_strength: 5
+
+llm:
+  temperature: 0.1
+  max_tokens: 1500   # thinking models (gemini-2.5, o-series) consume tokens internally before output
+
+storage:
+  save_images: true
+  output_dir: ./output/captures
+  reports_dir: ./output/reports
+
+logging:
+  level: INFO
+  format: text               # text (human-readable) | json
+  file: ./logs/rxvision.log
